@@ -67,3 +67,7 @@
 - **生成通过，指定色未通过。** 构图、线条与各区域边界总体保留，确实着色；但要求的黑发/红围巾/深蓝外套，实际分别为浅灰、粉红、浅蓝。适合作为淡彩底稿，不建议直接用于要求精确配色的流程。
 - 目视验收来源：[Colab 第 7 格原始输出](https://colab.research.google.com/drive/1gPltjqp2MdF3p1s5W1-qn4ESzzVE-SIh#scrollTo=BZoun9w9QCTn)。此提交未包含该 PNG 文件，不填未核实的推理秒数；不是 v2 结果，也不是八步版。
 - 五项状态：Chinoll Edit、Axiomofmind Anime、Lodestones 八步、Sorryhyun Colorize v5 皆已实测；mfxq2l 2D LoRA 仍因模型权重尚未获准访问而未运行。
+
+### 最后一款：获授权后的补测
+
+已准备只跑这一项的 [A/B 脚本](../scripts/benchmark_mfxq2l.py)。在现有 SFT 工作流里，使用通过官方授权取得的本地 `.safetensors`，并与官方文件 SHA-256 核对。脚本不请求账号凭据，也不访问受限权重：`python scripts/benchmark_mfxq2l.py --adapter /path/model.safetensors --sha256 <official-sha256>`。两张用同提示词、同种子，唯一变量是是否加 0.65 强度的适配器。当前仅做了脚本和校验测试，并未运行该 2D 权重。
