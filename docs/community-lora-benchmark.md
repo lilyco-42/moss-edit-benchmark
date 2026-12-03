@@ -1,20 +1,20 @@
 # MOSS-Image 社区 LoRA 参考报告
 
-按用途对比，点赞为 2026-12-03 Hugging Face 页面快照，不是画质分。
+五款候选已实测四款，剩一款需 Hugging Face 访问授权。v2 仅为额外对照，不计入四款。点赞是 2026-12-03 的热度快照，不是画质分。
 
 | 方案 | 赞 | 当前证据 | 实验或限制 |
 | --- | ---: | --- | --- |
-| [Chinoll Edit](https://huggingface.co/chinoll/Moss-Image-Edit) | 160 | 已在 L4 实跑；见[换装对比](comparison.md) | 已在用的 ComfyUI 编辑 LoRA；同输入加动漫 LoRA 的对照待验收。 |
+| [Chinoll Edit](https://huggingface.co/chinoll/Moss-Image-Edit) | 160 | 已在 L4 实跑；见[换装对比](comparison.md) | 换装继续使用现有编辑流程；本次同输入加动漫 LoRA 未改善角色识别。 |
 | [Axiomofmind Anime](https://huggingface.co/axiomofmind/Moss-image-anime-lora) | 20 | 已完成 L4 文生图与编辑对照 | 文生图 0.65、编辑叠加 0.45；后者仍未替换粉发角色。 |
 | [mfxq2l SFT 2D](https://huggingface.co/mfxq2l/MOSS-Image-SFT-lora-Anime) | 1 | 未下载、未跑 | Hugging Face 权重文件需要账户接受访问条件。 |
 | [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 公开演示已出图；同卡测速待做 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
-| [Sorryhyun I2I：黑白线稿上色](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs) | 44 | 权重与工作流已核对；尚未推理 | 使用 Base 和原作者的 MOSS-Toolkit 参考注入，不能用 SFT 普通 LoRA 加载假装等效。 |
+| [Sorryhyun I2I：黑白线稿上色](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs) | 44 | v5 已在 L4 出图；指定配色未通过 | 使用 Base 和原作者的 MOSS-Toolkit 参考注入，不能用 SFT 普通 LoRA 加载假装等效。 |
 
-## 本轮运行状态
+## 初次运行记录（已被下方结果更新）
 
 现有 Colab 会话两次请求 L4。第一次回到 Connect，第二次复查仍显示 Allocating runtime；无新批次启动日志或图片。旧的 Chinoll 实测和本轮没有跑通的项目不能混作同一份实测。CachyOS 仅检测到 AMD 集成图形、约 9.5 GiB 可用内存，不能作为当前 CUDA/L4 工作流的等条件替代。未购买资源，未绕过 HF 权限。
 
-后续 L4 成功分配，重新跑完编辑基线（遮罩外 0 像素改动）。社区脚本初次下载返回 404；校验后的脚本已重新载入，在任何适配器输出记录出现以前运行时断开。因此本轮仍没有动漫或八步对照数据，不报告速度倍率。T4 明确无 GPU 后端，A100 未接通。
+后续 L4 成功分配，重新跑完编辑基线（遮罩外 0 像素改动）。社区脚本初次下载返回 404；校验后的脚本已重新载入，在任何适配器输出记录出现以前运行时断开。该次中断没有产出对照数据；下方记录后续实测，不报告未经同卡验证的速度倍率。T4 明确无 GPU 后端，A100 未接通。
 
 ## Hugging Face Spaces 独立实测
 
@@ -31,7 +31,7 @@
 | --- | --- |
 | ![线稿](../assets/community-smoke/lineart-fixture.png) | ![v2 返回图](../assets/community-smoke/colorize-v2-output.webp) |
 
-原始返回文件为 WebP，未转码；参数、耗时与 SHA-256 见 [DMD 日志](../assets/community-smoke/dmd-metrics.json) 和 [上色日志](../assets/community-smoke/color-metrics.json)。Sorryhyun v5 仍无本轮出图；受限的 mfxq2l 也未测。
+原始返回文件为 WebP，未转码；参数、耗时与 SHA-256 见 [DMD 日志](../assets/community-smoke/dmd-metrics.json) 和 [上色日志](../assets/community-smoke/color-metrics.json)。本节上色图仅是 v2；独立的 v5 实测见下文。
 
 ## Axiomofmind Anime：L4 同环境试跑
 
