@@ -58,4 +58,12 @@
 
 ### 复现实验：sorryhyun Colorize v5
 
-`scripts/benchmark_colorize_v5.py` 使用作者的 Base + v5 参考线稿隔离流程（作者 CLI 配置，30 步），而非公用演示的 v2。仅需合成黑白线稿。当前已验证脚本语法与输入生成，尚无 v5 GPU 结果；v2 的结果不代表 v5。现有 GPU 运行环境中执行 `python scripts/benchmark_colorize_v5.py --root /content/moss-colorize-v5`。
+`scripts/benchmark_colorize_v5.py` 使用作者的 Base + v5 参考线稿隔离流程（作者 CLI 配置，30 步），而非公用演示的 v2。仅需合成黑白线稿。该脚本已在 Colab NVIDIA L4 运行并输出 v5 PNG；v2 的结果不代表 v5。现有 GPU 运行环境中执行 `python scripts/benchmark_colorize_v5.py --root /content/moss-colorize-v5`。
+
+
+#### v5 实测验收（Colab L4）
+
+- 使用锁定版本的 MOSS-Image-Base 与 sorryhyun Colorize v5，作者 CLI 的参考隔离流程，768×768、30 步、seed 42107；用合成黑白线稿，不用用户参考图。
+- **生成通过，指定色未通过。** 构图、线条与各区域边界总体保留，确实着色；但要求的黑发/红围巾/深蓝外套，实际分别为浅灰、粉红、浅蓝。适合作为淡彩底稿，不建议直接用于要求精确配色的流程。
+- 目视验收来源：[Colab 第 7 格原始输出](https://colab.research.google.com/drive/1gPltjqp2MdF3p1s5W1-qn4ESzzVE-SIh#scrollTo=BZoun9w9QCTn)。此提交未包含该 PNG 文件，不填未核实的推理秒数；不是 v2 结果，也不是八步版。
+- 五项状态：Chinoll Edit、Axiomofmind Anime、Lodestones 八步、Sorryhyun Colorize v5 皆已实测；mfxq2l 2D LoRA 仍因模型权重尚未获准访问而未运行。
