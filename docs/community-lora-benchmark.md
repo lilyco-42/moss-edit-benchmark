@@ -16,6 +16,23 @@
 
 后续 L4 成功分配，重新跑完编辑基线（遮罩外 0 像素改动）。社区脚本初次下载返回 404；校验后的脚本已重新载入，在任何适配器输出记录出现以前运行时断开。因此本轮仍没有动漫或八步对照数据，不报告速度倍率。T4 明确无 GPU 后端，A100 未接通。
 
+## Hugging Face Spaces 独立实测
+
+这批用公开托管的演示做功能验证，不占本轮 Colab，不上传用户图。端到端包含排队、处理和传回，不是纯 GPU 推理时间。
+
+| 测试 | 配置 | 结果 |
+| --- | --- | --- |
+| [Lodestones 8-step DMD](https://huggingface.co/spaces/hugging-apps/moss-image-8-step-dmd) | 768×512、种子 42301、8 步、LoRA 0.7 | **出图，42.19 秒端到端**。河堤、桥、两支甜筒、不同颜色外套都可见；是文生图，没有锁原图上的人物。不能和 L4 上的重绘耗时计算加速倍率。 |
+| [Sorryhyun 上色示例 v2](https://huggingface.co/spaces/hugging-apps/moss-image-colorize) | 30 步、CFG 3、LoRA 1.0、种子 42107，合成黑白线稿 | **出图，15.65 秒端到端；未有效上色**。实际输出 512×512，未见要求的红围巾和蓝衣，RGB 最大最小通道差大于 20 的像素为 0。演示源码所载为 ref_v2，**不代表 v5 的效果**。 |
+
+![八步版真实输出](../assets/community-smoke/dmd-8-output.webp)
+
+| 自制测试线稿 | v2 返回图 |
+| --- | --- |
+| ![线稿](../assets/community-smoke/lineart-fixture.png) | ![v2 返回图](../assets/community-smoke/colorize-v2-output.webp) |
+
+原始返回文件为 WebP，未转码；参数、耗时与 SHA-256 见 [DMD 日志](../assets/community-smoke/dmd-metrics.json) 和 [上色日志](../assets/community-smoke/color-metrics.json)。Axiomofmind 的原版权重和 v5 仍无本轮出图；受限的 mfxq2l 也未测。
+
 ## 复现与验收
 
 - Colab L4、ComfyUI 原生 SFT INT8；先跑[遮罩基线](../notebooks/MOSS-Image-Mei-Masked-Colab.ipynb)，再跑[社区测试脚本](../scripts/benchmark_community.py)。

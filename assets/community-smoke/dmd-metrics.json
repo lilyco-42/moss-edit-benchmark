@@ -1,0 +1,17 @@
+{
+  "case": "dmd",
+  "space": "moss-image-8-step-dmd",
+  "seconds_end_to_end": 42.19,
+  "seed": 42301,
+  "sha256": "607d551695fc1779db2d4c0403f1bcfde3b75ce05d8f1594bd473bbac576bbe7",
+  "bytes": 47236,
+  "params": {
+    "prompt": "A soft pastel 2D anime colored-pencil and watercolor illustration of two young adults with vanilla ice cream on a peaceful riverside footpath, one in a mustard cardigan and one in a charcoal school-style jacket, low bridge on the horizon, no words. Simplified hands and flat pale skin, delicate hand-drawn linework.",
+    "height": 512,
+    "width": 768,
+    "num_steps": 8,
+    "seed": 42301,
+    "randomize_seed": false,
+    "lora_strength": 0.7
+  }
+}
