@@ -10,6 +10,10 @@
 | [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 本批待验收 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
 | [Sorryhyun I2I：黑白线稿上色](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs) | 44 | 权重与工作流已核对；尚未推理 | 使用 Base 和原作者的 MOSS-Toolkit 参考注入，不能用 SFT 普通 LoRA 加载假装等效。 |
 
+## 本轮运行状态
+
+现有 Colab 会话两次请求 L4。第一次回到 Connect，第二次复查仍显示 Allocating runtime；无新批次启动日志或图片。旧的 Chinoll 实测和本轮没有跑通的项目不能混作同一份实测。CachyOS 仅检测到 AMD 集成图形、约 9.5 GiB 可用内存，不能作为当前 CUDA/L4 工作流的等条件替代。未购买资源，未绕过 HF 权限。
+
 ## 复现与验收
 
 - Colab L4、ComfyUI 原生 SFT INT8；先跑[遮罩基线](../notebooks/MOSS-Image-Mei-Masked-Colab.ipynb)，再跑[社区测试脚本](../scripts/benchmark_community.py)。
