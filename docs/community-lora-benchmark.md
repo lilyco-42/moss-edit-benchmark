@@ -55,3 +55,7 @@
 - 文生图固定 768×512、种子 42301。Anime 单测和 Edit 叠加分开；记录校验值和运行时间。编辑的遮罩外变更为零只衡量像素保护。
 - 单独在 Base 环境跑[作者线稿上色工作流](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs/blob/main/colorize/moss-i2i-colorize-v5.json)，用自制黑白线稿评价保线、着色和溢色。不使用作者样图冒充本次结果。
 - 用户给的图只保留在私聊，不作为本报告附件。
+
+### 复现实验：sorryhyun Colorize v5
+
+`scripts/benchmark_colorize_v5.py` 使用作者的 Base + v5 参考线稿隔离流程（作者 CLI 配置，30 步），而非公用演示的 v2。仅需合成黑白线稿。当前已验证脚本语法与输入生成，尚无 v5 GPU 结果；v2 的结果不代表 v5。现有 GPU 运行环境中执行 `python scripts/benchmark_colorize_v5.py --root /content/moss-colorize-v5`。
