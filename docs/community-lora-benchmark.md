@@ -71,3 +71,7 @@
 ### 最后一款：获授权后的补测
 
 已准备只跑这一项的 [A/B 脚本](../scripts/benchmark_mfxq2l.py)。在现有 SFT 工作流里，使用通过官方授权取得的本地 `.safetensors`，并与官方文件 SHA-256 核对。脚本不请求账号凭据，也不访问受限权重：`python scripts/benchmark_mfxq2l.py --adapter /path/model.safetensors --sha256 <official-sha256>`。两张用同提示词、同种子，唯一变量是是否加 0.65 强度的适配器。当前仅做了脚本和校验测试，并未运行该 2D 权重。
+
+### 八步版：同卡速度对照
+
+已加入[配对测速脚本](../scripts/benchmark_speed_pair.py)。同一张 L4 先分别预热，之后交替跑三对；每对使用相同提示词、种子、尺寸和采样器。对比 30 步 SFT（CFG 3）和 8 步 DMD（CFG 1，适配器强度 0.7）两种实际用法，报告 ComfyUI 服务耗时和本地端到端耗时的中位数。不把公开演示的 42.19 秒计入，也不把这项当成单独测量步数影响。脚本已通过本机测试，GPU 数据待写入。
