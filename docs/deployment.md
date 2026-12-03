@@ -20,6 +20,18 @@ ssh -N -L 7860:127.0.0.1:7860 user@gpu-host
 
 然后在自己电脑打开同一个地址。默认只有本机可连；可设置 `MOSS_WEB_PASSWORD` 启用网页登录。**不要把原生 ComfyUI 端口公开到互联网**。若要多人使用，在网页前面配置 HTTPS 和限流，不把访客输入传到公开 Colab 或网盘。
 
+## 国内网络：模型下载换源
+
+默认使用 Hugging Face 官方源。若下载慢，初次启动或之后重启都可以指定一个 Hugging Face 兼容的 HTTPS 镜像。例如 [HF-Mirror](https://hf-mirror.com/) 是第三方镜像：
+
+```bash
+MOSS_HF_ENDPOINT=https://hf-mirror.com ./deploy.sh
+```
+
+`HF_ENDPOINT` 也可用，专用变量 `MOSS_HF_ENDPOINT` 优先。用单容器时传入 `-e MOSS_HF_ENDPOINT=https://hf-mirror.com`。Compose 已持久化缓存；换源不会让已校验的文件重下。下载仍核对固定版本、文件大小和 SHA-256；不匹配不加载，不会自动转回其他线路，不会发送登录令牌或绕过受限模型。日志会打印选中的入口。个别镜像可能不提供指定版本，或把大文件重定向到其存储，速度以你的算力节点为准。此开关只换模型权重源，不换 Docker、GitHub 或 pip 的源。
+
+若所在平台有自己的权重仓库，也可以保持文件名目录不变预填 Docker 权重卷，在校验通过后用 `MOSS_OFFLINE=1 ./deploy.sh` 离线使用已有权重。
+
 ## 网页里怎么选
 
 - **SFT 30 步**：构图、画风定稿的起点。河边测试中更偏低饱和、柔边和水彩纸感。

@@ -7,9 +7,11 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CORE_REV = "2929efe3cdd506c0a430bcfca70a9a8d805cc095"
-CORE_BASE = f"https://huggingface.co/Comfy-Org/MOSS-Image/resolve/{CORE_REV}"
+HF_ORIGIN = "https://huggingface.co"
+CORE_BASE = f"{HF_ORIGIN}/Comfy-Org/MOSS-Image/resolve/{CORE_REV}"
 CORE = (
     ("diffusion_models/moss_image_sft_int8_convrot.safetensors", 5413698958,
      "b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f"),
@@ -30,9 +32,25 @@ EXTRAS = (
 )
 
 
-def manifest(extras=False):
+def validate_endpoint(value):
+    """Accept only an HTTPS host (no credentials, query, or redirects in config)."""
+    if any(ch.isspace() for ch in value) or "\\" in value:
+        raise ValueError("Invalid MOSS_HF_ENDPOINT")
+    parsed = urlsplit(value)
+    if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+            or parsed.password is not None or parsed.path not in ("", "/")
+            or parsed.query or parsed.fragment or parsed.netloc.endswith(":")):
+        raise ValueError("MOSS_HF_ENDPOINT must be an HTTPS origin, e.g. https://hf-mirror.com")
+    parsed.port  # validate explicit ports
+    return f"https://{parsed.netloc}"
+
+
+def manifest(extras=False, endpoint=HF_ORIGIN):
+    endpoint = validate_endpoint(endpoint)
     core = [(name, size, digest, f"{CORE_BASE}/{name}") for name, size, digest in CORE]
-    return core + [EXTRAS[0]] + ([EXTRAS[1]] if extras else [])
+    entries = core + [EXTRAS[0]] + ([EXTRAS[1]] if extras else [])
+    return [(name, size, digest, endpoint + url.removeprefix(HF_ORIGIN))
+            for name, size, digest, url in entries]
 
 
 def sha256(path):
@@ -58,7 +76,8 @@ def stage(models, entry, offline=False):
         partial.unlink()
     if not partial.is_file():
         print(f"Downloading: {name}", flush=True)
-        subprocess.run(["curl", "-fL", "--no-progress-meter", "--retry", "3",
+        subprocess.run(["curl", "--disable", "-fL", "--proto", "=https", "--proto-redir", "=https",
+                        "--no-progress-meter", "--retry", "3",
                         "--connect-timeout", "25", "--max-time", "5400", "--output", str(partial),
                         url], check=True)
     if not verified(partial, size, digest):
@@ -87,13 +106,16 @@ def main():
     parser.add_argument("--skip-cuda", action="store_true", help="Stage weights without checking GPU")
     args = parser.parse_args()
     extras = os.environ.get("MOSS_WITH_EXTRAS", "0") == "1"
-    entries = manifest(extras)
+    endpoint = os.environ.get("MOSS_HF_ENDPOINT") or os.environ.get("HF_ENDPOINT") or HF_ORIGIN
+    entries = manifest(extras, endpoint)
     if args.manifest:
         print(json.dumps([dict(filename=n, size=s, sha256=d, url=u) for n, s, d, u in entries], indent=2))
         return 0
     if not (args.check_cache or args.skip_cuda):
         cuda()
     offline = args.check_cache or os.environ.get("MOSS_OFFLINE", "0") == "1"
+    if not offline:
+        print(f"Model source: {validate_endpoint(endpoint)}", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         for future in [pool.submit(stage, args.data / "models", entry, offline) for entry in entries]:
             future.result()
@@ -106,6 +128,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RuntimeError, ImportError, OSError, subprocess.SubprocessError) as error:
+    except (RuntimeError, ValueError, ImportError, OSError, subprocess.SubprocessError) as error:
         print(f"MOSS startup: {error}", file=sys.stderr, flush=True)
         sys.exit(1)

@@ -11,6 +11,7 @@ Usage: ./deploy.sh [up|config|status|logs|down]
   down    Stop and remove containers, keeping model and output volumes.
 Defaults: Web UI 127.0.0.1:7860; ComfyUI 127.0.0.1:8188.
 The verified DMD8 adapter is included; use MOSS_WITH_EXTRAS=1 to include Anime LoRA.
+Select a model mirror with MOSS_HF_ENDPOINT=https://hf-mirror.com ./deploy.sh.
 USAGE
 }
 action="${1:-up}"

@@ -9,6 +9,7 @@ services:
     environment:
       MOSS_WITH_EXTRAS: ${MOSS_WITH_EXTRAS:-0}
       MOSS_OFFLINE: ${MOSS_OFFLINE:-0}
+      MOSS_HF_ENDPOINT: ${MOSS_HF_ENDPOINT:-${HF_ENDPOINT:-https://huggingface.co}}
     volumes:
       - moss_data:/data
     ports:
