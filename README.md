@@ -6,6 +6,7 @@
 - [V7 调优参数：发丝、眼神和手部线条](docs/v7-style.md)
 - [社区 LoRA 实测：生成、编辑、提速与上色](docs/community-lora-benchmark.md)
 - [遮罩工作流与运行方法](docs/workflow.md)
+- [一键部署 GPU 环境和中文网页](docs/deployment.md)：在 NVIDIA GPU 主机克隆仓库后运行 `./deploy.sh`。
 - [GitHub Actions](../../actions)：生成 HTML 报告和验收 JSON，作为 Actions 构建产物上传。
 
 参考：<https://jp.pinterest.com/pin/821132944594230262/>。仓库不转载 Pinterest 原始参考图、不含任何登录凭据、不公开用户的 Colab Notebook。不把合成测试当作模型质量实测。

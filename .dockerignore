@@ -1,0 +1,11 @@
+**
+!deployment/
+!deployment/**
+!scripts/
+!scripts/**
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

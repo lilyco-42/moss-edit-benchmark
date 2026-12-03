@@ -1,0 +1,55 @@
+name: openmoss-web
+services:
+  comfyui:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile
+      target: comfyui
+    gpus: all
+    environment:
+      MOSS_WITH_EXTRAS: ${MOSS_WITH_EXTRAS:-0}
+      MOSS_OFFLINE: ${MOSS_OFFLINE:-0}
+    volumes:
+      - moss_data:/data
+    ports:
+      - "127.0.0.1:${MOSS_COMFY_PORT:-8188}:8188"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; s=json.load(urllib.request.urlopen('http://127.0.0.1:8188/system_stats',timeout=3)); assert any(i['type']=='cuda' for i in s['devices'])"]
+      interval: 20s
+      timeout: 5s
+      start_period: 120m
+      retries: 6
+    # Fail visibly rather than retrying CUDA errors or downloads indefinitely.
+    restart: "no"
+    init: true
+  webui:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile
+      target: webui
+    environment:
+      COMFYUI_URL: http://comfyui:8188
+      MOSS_WEB_OUTPUT_DIR: /web-output
+      MOSS_WEB_PASSWORD: ${MOSS_WEB_PASSWORD:-}
+      MOSS_WEB_USERNAME: ${MOSS_WEB_USERNAME:-moss}
+      HOST: 0.0.0.0
+      PORT: "7860"
+    ports:
+      - "127.0.0.1:${MOSS_WEB_PORT:-7860}:7860"
+    volumes:
+      - moss_web_output:/web-output
+    depends_on:
+      comfyui:
+        # UI should report provisioning status during the first weight download.
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/healthz',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: "no"
+    init: true
+volumes:
+  moss_data:
+  moss_web_output:
