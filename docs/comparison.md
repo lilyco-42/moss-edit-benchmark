@@ -15,6 +15,14 @@ Pinterest 参考图右侧是粉发的葵。替换为《Another》的见崎鸣，
 
 观察来自实际两张成图。没有填入未测的像素分数，也没有把失败区域计作通过。界面预览不算原 PNG 交付。
 
+## 基线图
+
+**GPT Image**（同一成图的网页预览尺寸）：
+
+![GPT Image 河堤重绘](../assets/gpt-image-baseline.jpg)
+
+**OpenMOSS**：在 Colab 核对过成图，目前尚未取回原 PNG；不以截图、另画图或占位图冒充模型结果。
+
 ## 为什么改法要变
 
 MOSS 的图片参考和编辑 LoRA 给了约束，但原流程使用空 latent、denoise 1.0，对整帧重新采样。缩短提示词不能锁定左侧和背景。
