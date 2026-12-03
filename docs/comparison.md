@@ -11,17 +11,17 @@ Pinterest 参考图右侧是粉发的葵。替换为《Another》的见崎鸣，
 | 右侧身份 | 黑色短发、白眼罩、红色领结，特征更贴近要求 | 白眼罩和黑发存在，但发型偏厚圆，眼罩像方形敷料，辨识度下降 |
 | 道具与手势 | 两支冰淇淋保留，右手动作有调整 | 道具保留，两个角色的手势都有重释 |
 | 可复现的推理时间 | 未记录可比值 | Colab NVIDIA L4，ComfyUI 日志 40.29 秒；30 步采样约 24 秒，均不含下载 |
-| 原图附件 | GPT Image 结果此前已发送 | PNG 在原 Colab 运算环境内核验，尚未拿到独立 PNG 附件 |
+| 原图附件 | GPT Image 结果此前已发送 | Colab 的成图截图已收录；不是原始 PNG |
 
 观察来自实际两张成图。没有填入未测的像素分数，也没有把失败区域计作通过。界面预览不算原 PNG 交付。
 
 ## 基线图
 
-**GPT Image**（同一成图的网页预览尺寸）：
+| GPT Image（原成图缩小预览） | MOSS-Image-SFT + Edit LoRA（用户提供的 Colab 成图截图，裁边） |
+|---|---|
+| ![GPT Image 河堤重绘](../assets/gpt-image-baseline.jpg) | ![MOSS-Image 河堤重绘截图](../assets/moss-colab-screenshot.jpg) |
 
-![GPT Image 河堤重绘](../assets/gpt-image-baseline.jpg)
-
-**OpenMOSS**：在 Colab 核对过成图，目前尚未取回原 PNG；不以截图、另画图或占位图冒充模型结果。
+并排可见：GPT Image 保留了左边原来的深色头发和远景的低平桥梁，MOSS 把左侧头发改成了粉色，又把远景换成醒目的拱桥；两版都画出了眼罩和冰淇淋，MOSS 的眼罩更方、刘海更齐。截图不等于原始渲染文件，因此只做可视对比，不拿它计算模型像素误差、细节分辨率或压缩差异。
 
 ## 为什么改法要变
 
