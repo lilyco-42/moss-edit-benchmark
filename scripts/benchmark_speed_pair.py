@@ -25,7 +25,8 @@ from pathlib import Path
 
 from scripts import benchmark_community as bench
 
-DMD_REVISION = "f95df83"
+DMD_REVISION = "f95df83b5e90ae91ea412434b3f9b7f1c8c6314f"
+DMD_URL = f"https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd/resolve/{DMD_REVISION}/lora_latest.safetensors"
 DMD_SHA256 = "be82ab2bef78194651815bb6de443cec67553e01c14559f2ad365449445f0452"
 DMD_NAME = "bench-dmd.safetensors"
 CONTROL = "sft30"
@@ -83,7 +84,7 @@ def get_adapter(root):
         temp = path.with_name(path.name + ".part")
         try:
             subprocess.run(["curl", "-fLsS", "--retry", "2", "--max-time", "360",
-                            "-o", str(temp), bench.DMD], check=True)
+                            "-o", str(temp), DMD_URL], check=True)
             verify_hash(temp)
             temp.replace(path)
         finally:
@@ -140,7 +141,7 @@ def main(argv=None):
             "diffusion_model": edit["30"]["inputs"]["unet_name"],
             "text_encoder": edit["33"]["inputs"]["clip_name"],
             "vae": edit["34"]["inputs"]["vae_name"],
-            "adapter_url": bench.DMD, "adapter_revision": DMD_REVISION,
+            "adapter_url": DMD_URL, "adapter_revision": DMD_REVISION,
             "adapter_sha256": DMD_SHA256, "prompt": bench.PROMPT,
             "negative_prompt": bench.NEGATIVE, "size": [768, 512],
             "sampler": "euler", "scheduler": "simple",
