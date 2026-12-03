@@ -7,7 +7,7 @@
 | [Chinoll Edit](https://huggingface.co/chinoll/Moss-Image-Edit) | 160 | 已在 L4 实跑；见[换装对比](comparison.md) | 换装继续使用现有编辑流程；本次同输入加动漫 LoRA 未改善角色识别。 |
 | [Axiomofmind Anime](https://huggingface.co/axiomofmind/Moss-image-anime-lora) | 20 | 已完成 L4 文生图与编辑对照 | 文生图 0.65、编辑叠加 0.45；后者仍未替换粉发角色。 |
 | [mfxq2l SFT 2D](https://huggingface.co/mfxq2l/MOSS-Image-SFT-lora-Anime) | 1 | 未下载、未跑 | Hugging Face 权重文件需要账户接受访问条件。 |
-| [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 公开演示已出图；同卡测速待做 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
+| [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 公开演示已出图；L4 同卡 3 对已完成 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
 | [Sorryhyun I2I：黑白线稿上色](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs) | 44 | v5 已在 L4 出图；指定配色未通过 | 使用 Base 和原作者的 MOSS-Toolkit 参考注入，不能用 SFT 普通 LoRA 加载假装等效。 |
 
 ## 初次运行记录（已被下方结果更新）
@@ -74,4 +74,16 @@
 
 ### 八步版：同卡速度对照
 
-已加入[配对测速脚本](../scripts/benchmark_speed_pair.py)。同一张 L4 先分别预热，之后交替跑三对；每对使用相同提示词、种子、尺寸和采样器。对比 30 步 SFT（CFG 3）和 8 步 DMD（CFG 1，适配器强度 0.7）两种实际用法，报告 ComfyUI 服务耗时和本地端到端耗时的中位数。不把公开演示的 42.19 秒计入，也不把这项当成单独测量步数影响。脚本已通过本机测试，GPU 数据待写入。
+已加入[配对测速脚本](../scripts/benchmark_speed_pair.py)。同一张 L4 先分别预热，之后交替跑三对；每对使用相同提示词、种子、尺寸和采样器。对比 30 步 SFT（CFG 3）和 8 步 DMD（CFG 1，适配器强度 0.7）两种实际用法，报告 ComfyUI 服务耗时和本地端到端耗时的中位数。不把公开演示的 42.19 秒计入，也不把这项当成单独测量步数影响。脚本已通过本机测试，并在 L4 上实际生成下列 6 张图（另有 2 张预热，不计入）。
+
+
+| 种子 | SFT 30 服务耗时 | DMD 8 服务耗时 | SFT 30 本地端到端 | DMD 8 本地端到端 |
+| ---: | ---: | ---: | ---: | ---: |
+| 42301 | 12.002 s | 3.375 s | 12.55 s | 4.21 s |
+| 42302 | 12.097 s | 1.854 s | 14.21 s | 2.21 s |
+| 42303 | 11.922 s | 3.240 s | 12.50 s | 4.22 s |
+| **各臂中位数** | **12.002 s** | **3.240 s** | **12.55 s** | **4.21 s** |
+
+NVIDIA L4，ComfyUI `9e7bef5`；预热后，**每对耗时倍率的中位数**为服务端 **3.68×**、本地端到端 **2.98×**。这是从 ComfyUI 开始执行到成功与客户端提交到获取产物的耗时，不是纯 GPU 核函数时间。不含首次下载、排队或远程网络。DMD 适配器校验通过，未见适配器加载警告。
+
+**画质观察：** 三组八步图都画出了两个人物、冰淇淋与河堤，远景、对坐和近景的布局与同种子 30 步版大体对应；八步版常改变服装、发型、姿势和人物朝向，边缘更清晰，蓝色更明显。适合文生图草稿，不应据此替换固定人物重绘流程。仅一个提示词、三组种子，不外推其他题材。
