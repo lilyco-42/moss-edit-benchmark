@@ -46,7 +46,14 @@ jobs:
         run: |
           docker compose up --no-deps -d webui
           trap 'docker compose down --volumes' EXIT
-          curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --show-error http://127.0.0.1:7860/healthz
+          for attempt in $(seq 1 30); do
+            if curl --max-time 2 --fail --silent http://127.0.0.1:7860/healthz; then break; fi
+            if [ "$attempt" -eq 30 ]; then
+              docker compose logs webui
+              exit 1
+            fi
+            sleep 1
+          done
           curl --fail --silent --show-error http://127.0.0.1:7860/ | grep -F '<title>'
           curl --fail --silent --show-error http://127.0.0.1:7860/studio.js -o /tmp/moss-built-studio.js
           cmp deployment/web/studio.js /tmp/moss-built-studio.js
