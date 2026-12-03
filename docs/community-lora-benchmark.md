@@ -5,9 +5,9 @@
 | 方案 | 赞 | 当前证据 | 实验或限制 |
 | --- | ---: | --- | --- |
 | [Chinoll Edit](https://huggingface.co/chinoll/Moss-Image-Edit) | 160 | 已在 L4 实跑；见[换装对比](comparison.md) | 已在用的 ComfyUI 编辑 LoRA；同输入加动漫 LoRA 的对照待验收。 |
-| [Axiomofmind Anime](https://huggingface.co/axiomofmind/Moss-image-anime-lora) | 20 | 本批待验收 | 同 SFT 单跑，再与 Edit 叠加测试 0.45，重点评价原图笔触。 |
+| [Axiomofmind Anime](https://huggingface.co/axiomofmind/Moss-image-anime-lora) | 20 | 已完成 L4 文生图与编辑对照 | 文生图 0.65、编辑叠加 0.45；后者仍未替换粉发角色。 |
 | [mfxq2l SFT 2D](https://huggingface.co/mfxq2l/MOSS-Image-SFT-lora-Anime) | 1 | 未下载、未跑 | Hugging Face 权重文件需要账户接受访问条件。 |
-| [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 本批待验收 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
+| [Lodestones 8-step DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 276 | 公开演示已出图；同卡测速待做 | 同提示词、种子、尺寸与采样器，比较常规 30 步 CFG 3 和 DMD 8 步 CFG 1；不是参考图一致性测试。 |
 | [Sorryhyun I2I：黑白线稿上色](https://huggingface.co/sorryhyun/MOSS-I2I-LORAs) | 44 | 权重与工作流已核对；尚未推理 | 使用 Base 和原作者的 MOSS-Toolkit 参考注入，不能用 SFT 普通 LoRA 加载假装等效。 |
 
 ## 本轮运行状态
@@ -31,7 +31,23 @@
 | --- | --- |
 | ![线稿](../assets/community-smoke/lineart-fixture.png) | ![v2 返回图](../assets/community-smoke/colorize-v2-output.webp) |
 
-原始返回文件为 WebP，未转码；参数、耗时与 SHA-256 见 [DMD 日志](../assets/community-smoke/dmd-metrics.json) 和 [上色日志](../assets/community-smoke/color-metrics.json)。Axiomofmind 的原版权重和 v5 仍无本轮出图；受限的 mfxq2l 也未测。
+原始返回文件为 WebP，未转码；参数、耗时与 SHA-256 见 [DMD 日志](../assets/community-smoke/dmd-metrics.json) 和 [上色日志](../assets/community-smoke/color-metrics.json)。Sorryhyun v5 仍无本轮出图；受限的 mfxq2l 也未测。
+
+## Axiomofmind Anime：L4 同环境试跑
+
+底模 SFT INT8，动漫 LoRA 为作者的原生 ComfyUI 文件，SHA-256 已核对。下表是四次实际生成的单样本服务器耗时，不含首次下载、运行环境准备，且次序不同，不能当稳定性能结论。
+
+| 用途 | 对照 | 加动漫 LoRA | 实际观察 |
+| --- | ---: | ---: | --- |
+| 文生图 768×512 | 14.373 秒 | 14.441 秒，强度 0.65 | 可生成自然的二维河岸场景；仅一组样本，不能把微小时间差当速度变化。 |
+| 同一原图局部换装 | 28.478 秒 | 37.659 秒，强度 0.45 | 两张回拼后遮罩外均为 0。叠加版仍然是粉发葵，未实现见崎鸣换人。此 LoRA 不进当前默认换装流程。 |
+
+四图在 Colab 的动漫测试单元有实际预览；仓库未收录这四个 PNG。结果校验：
+
+- edit-chinoll-anime: `ba12fc97d94f7392c6f5f31768d6493ec7b7d2f66081982ef9088667a60587a6`
+- text-anime: `9642f237b33a9a174924a4a25ba7bcd60bdbe90e012c16a05d2411ea3d6490b6`
+- edit-chinoll: `ae4362869b3c60f06714a3828b25edbae7676455f918466fe7b057f8cf981050`
+- text-base: `cfbdaf33c915b6125690fb4946cc41150cc0f11e8572196ce3b8b6a0db254a36`
 
 ## 复现与验收
 
